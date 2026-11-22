@@ -274,6 +274,33 @@ fn show(result: &str, note: &str, all: &[Exercise], exercise: Option<&Exercise>)
     let _ = io::stdout().flush();
 }
 
+/// Shows that an exercise passed, then waits for Enter; `false` when the learner quits instead.
+fn success() -> bool {
+    let _ = execute!(io::stdout(), Clear(ClearType::All), MoveTo(0, 0));
+    print!("SUCCESS\npress enter for the next challenge...");
+    let _ = io::stdout().flush();
+    if terminal::enable_raw_mode().is_err() {
+        // Keys are not given one by one: a line is read instead.
+        println!();
+        return io::stdin().read_line(&mut String::new()).is_ok_and(|n| n > 0);
+    }
+    let next = loop {
+        match event::read() {
+            Ok(Event::Key(k)) if k.kind == KeyEventKind::Press => match k.code {
+                KeyCode::Enter => break true,
+                KeyCode::Char('q') => break false,
+                KeyCode::Char('c') if k.modifiers.contains(KeyModifiers::CONTROL) => break false,
+                _ => {}
+            },
+            Ok(_) => {}
+            Err(_) => break false,
+        }
+    };
+    let _ = terminal::disable_raw_mode();
+    println!();
+    next
+}
+
 fn watch(all: &[Exercise]) -> Result<(), String> {
     let mut note = String::new();
     loop {
@@ -286,7 +313,10 @@ fn watch(all: &[Exercise]) -> Result<(), String> {
         let result = match check(exercise, &path)? {
             Ok(()) => {
                 mark_done(&exercise.name)?;
-                note = format!("✓ {} is done.", path.display());
+                if !success() {
+                    return Ok(());
+                }
+                note.clear();
                 continue;
             }
             Err(why) => why,

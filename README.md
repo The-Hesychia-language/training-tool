@@ -17,7 +17,7 @@ cargo install --path .
 
 ## Use
 
-Run `hsy-train` in the `training-tool` folder, and open the file it names in your editor. Each time you save, the exercise is checked again; once it passes, the next one comes.
+Run `hsy-train` in the `training-tool` folder, and open the file it names in your editor. Each time you save, the exercise is checked again; once it passes, the screen shows `SUCCESS`, and Enter brings the next one (`q` quits).
 
 ```
 Progress: [######>-----------------------------------------------------]  3/26
