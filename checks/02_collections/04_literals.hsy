@@ -1,4 +1,4 @@
-# hint: Put the vowels in a set, `{"a", "e", "i", "o", "u"}`, and test each letter of `text.lower()`, `lower.slice(i, i + 1)`, with `in`.
+# hint: Put the vowels in a set, `{"a", "e", "i", "o", "u"}`, and test each character of `for c in text.lower():` with `str(c) in letters`.
 # hint: For the days, a dict literal `{"mon": 1, "tue": 2, ...}`; test `name in days` before reading `days[name]`.
 from testing import equal
 

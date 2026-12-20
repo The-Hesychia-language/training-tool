@@ -5,8 +5,8 @@
 # `_` stands for a value you do not need: `for name, _ in ages.items():`.
 #
 # BUILD: `vowels(text)` counts the vowels (a, e, i, o, u) of `text`, in either
-# case: vowels("Hello World") is 3; `text.slice(i, i + 1)` is the letter at `i`,
-# and `len(text)` counts the letters. `day_number(name)` gives the number of a day
+# case: vowels("Hello World") is 3. `for c in text` gives each character of a
+# text as a `char`, and `str(c)` makes it a text. `day_number(name)` gives the number of a day
 # from its short name, "mon" being 1 and "sun" 7, and 0 for anything else.
 
 managed fn vowels(text: str) -> i64:
