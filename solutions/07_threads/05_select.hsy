@@ -1,0 +1,11 @@
+managed fn next_event(words: receiver[str], numbers: receiver[i64]) -> str:
+    select:
+        case text = words.receive():
+            if text is not None:
+                return f"word {text}"
+        case n = numbers.receive():
+            if n is not None:
+                return f"number {n}"
+        else:
+            pass
+    return "nothing"

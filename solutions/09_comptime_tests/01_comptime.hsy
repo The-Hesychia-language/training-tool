@@ -1,0 +1,7 @@
+comptime fn factorial(n: i64) -> i64:
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+comptime FACTORIAL_10: i64 = factorial(10)
+comptime WEEK_SECONDS: i64 = 7 * 24 * 60 * 60

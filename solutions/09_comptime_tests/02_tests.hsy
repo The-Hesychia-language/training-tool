@@ -1,0 +1,11 @@
+from testing import equal
+
+managed fn average(values: vector[f64]) -> f64:
+    total = 0.0
+    for v in values:
+        total += v
+    return total / f64(len(values))
+
+@test
+managed fn average_of_three():
+    equal(average([1.0, 2.0, 6.0]), 3.0)

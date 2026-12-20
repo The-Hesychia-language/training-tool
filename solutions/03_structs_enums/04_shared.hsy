@@ -1,0 +1,9 @@
+managed struct Person:
+    name: str
+
+managed fn renamed_member() -> str:
+    bob = shared(Person(name="bob"))
+    team = vector[shared[Person]]()
+    team.push(bob)
+    bob.name = "robert"
+    return team[0].name

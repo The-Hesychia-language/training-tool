@@ -1,0 +1,16 @@
+# `select` waits for whichever of several channels is ready first:
+#     select:
+#         case text = words.receive():
+#             ...                  a text came
+#         case n = numbers.receive():
+#             ...                  a number came
+#         else:
+#             ...                  neither had anything waiting
+# With `else`, `select` does not wait at all. What `receive` gives is an
+# `Optional`: `None` once every sender of the channel is gone.
+#
+# BUILD: `next_event(words, numbers)` gives "word <text>" or "number <n>" for
+# what is waiting on either channel, and "nothing" when both are empty.
+
+managed fn next_event(words: receiver[str], numbers: receiver[i64]) -> str:
+    return ""

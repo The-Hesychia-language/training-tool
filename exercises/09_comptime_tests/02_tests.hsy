@@ -1,0 +1,18 @@
+# A function marked `@test` is a check: `hsy test` runs every one and says
+# which fail. `testing` gives the two checks: `expect(condition)` and
+# `equal(found, wanted)`. In a project, `hsy test` runs those of `src/` and
+# `tests/`; `hsy test file.hsy` those of one file.
+#
+# FIX: the test below fails. The test is right: fix `average`.
+
+from testing import equal
+
+managed fn average(values: vector[f64]) -> f64:
+    total = 0.0
+    for v in values:
+        total += v
+    return total / f64(len(values) - 1)
+
+@test
+managed fn average_of_three():
+    equal(average([1.0, 2.0, 6.0]), 3.0)

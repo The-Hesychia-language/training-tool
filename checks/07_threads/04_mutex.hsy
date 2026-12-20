@@ -1,0 +1,11 @@
+# hint: Keep the vector in a mutex: `found = mutex(vector[str]())`, with `from thread import mutex`.
+# hint: Inside the loop, `with found as f: f.push(word)`; after it, open the mutex once more to sort and copy the words out.
+from testing import equal
+
+@test
+managed fn keeps_the_long_ones_sorted():
+    words = long_words(["pear", "banana", "fig", "cherry", "apple", "kiwi"])
+    equal(len(words), 3)
+    equal(words[0], "apple")
+    equal(words[1], "banana")
+    equal(words[2], "cherry")

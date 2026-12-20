@@ -1,0 +1,17 @@
+# An `atomic` holds a number. For anything else that threads change together,
+# such as a vector, a `mutex` keeps it, and `with` opens it for one thread at a
+# time:
+#     found = mutex(vector[str]())
+#     with found as f:
+#         f.push(word)
+# Each thread waits at `with` until the one inside has left.
+#
+# FIX: `long_words(words)` gives the words of more than 4 letters, sorted.
+
+managed fn long_words(words: vector[str]) -> vector[str]:
+    found = vector[str]()
+    parallel for word in words:
+        if len(word) > 4:
+            found.push(word)
+    found.sort()
+    return found

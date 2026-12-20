@@ -1,0 +1,18 @@
+# In `managed`, a struct has one owner. Putting it in a vector puts a copy there
+# (the compiler warns about it), so changing the variable afterwards does not
+# change the copy. When several places must see one value, make it `shared`:
+#     bob = shared(Person(name="bob"))
+# A `shared[Person]` is the same person wherever it is kept.
+#
+# FIX: `renamed_member()` puts bob in the team, renames him, and should see the
+# new name through the team.
+
+managed struct Person:
+    name: str
+
+managed fn renamed_member() -> str:
+    bob = Person(name="bob")
+    team = vector[Person]()
+    team.push(bob)
+    bob.name = "robert"
+    return team[0].name

@@ -1,0 +1,17 @@
+# hint: Put the vowels in a set, `{"a", "e", "i", "o", "u"}`, and test each letter of `text.lower()`, `lower.slice(i, i + 1)`, with `in`.
+# hint: For the days, a dict literal `{"mon": 1, "tue": 2, ...}`; test `name in days` before reading `days[name]`.
+from testing import equal
+
+@test
+managed fn counts_vowels():
+    equal(vowels("Hello World"), 3)
+    equal(vowels("AEIOU aeiou"), 10)
+    equal(vowels("rhythm"), 0)
+    equal(vowels(""), 0)
+
+@test
+managed fn numbers_days():
+    equal(day_number("mon"), 1)
+    equal(day_number("wed"), 3)
+    equal(day_number("sun"), 7)
+    equal(day_number("noday"), 0)

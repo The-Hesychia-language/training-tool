@@ -1,0 +1,15 @@
+# hint: One `case` per channel, `case text = words.receive():`, and an `else:` for "nothing".
+# hint: `text` is an `Optional[str]`: test `if text is not None:` before writing it.
+from testing import equal
+from thread import channel
+
+@test
+managed fn reads_what_is_waiting():
+    send_words, words = channel[str]()
+    send_numbers, numbers = channel[i64]()
+    equal(next_event(words, numbers), "nothing")
+    send_numbers.send(7)
+    equal(next_event(words, numbers), "number 7")
+    send_words.send("hi")
+    equal(next_event(words, numbers), "word hi")
+    equal(next_event(words, numbers), "nothing")

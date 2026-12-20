@@ -1,0 +1,19 @@
+# `csv.parse[R](text)` reads a CSV text into a vector of structs: the first
+# line names the columns, and each field takes the column of its name, in any
+# order; its type says how the text is read.
+#
+# BUILD: `revenue(text)` reads sales such as
+#     item,price,count
+#     pen,1.5,4
+#     book,12.0,1
+# and gives the sum of price * count over every line (18.0 here).
+
+import csv
+
+managed struct Sale:
+    item: str
+    price: f64
+    count: i64
+
+managed fn revenue(text: str) -> f64:
+    return 0.0

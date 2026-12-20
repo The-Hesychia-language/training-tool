@@ -1,0 +1,11 @@
+# A choice between two values fits in one expression, as in Python:
+#     label = "even" if n % 2 == 0 else "odd"
+# The value before `if` is taken when the condition holds, the one after `else`
+# otherwise; only the chosen one is computed. They chain to the right:
+#     "big" if n > 100 else "small" if n > 0 else "none"
+#
+# FIX: `ticket(age)` gives "child" under 12, "adult" from 12 to 64, and "senior"
+# from 65.
+
+managed fn ticket(age: i64) -> str:
+    return "child" if age > 12 else "senior" if age >= 65 else "adult"

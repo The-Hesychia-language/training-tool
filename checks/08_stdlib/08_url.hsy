@@ -1,0 +1,9 @@
+# hint: `u = url.parse(link)`, then compare `u.scheme == url.Scheme.Https`.
+# hint: `u.port` is an `Optional`: add it only `if u.port is not None:`.
+from testing import equal
+
+@test
+managed fn describes_links():
+    equal(describe("https://example.com/a"), "example.com secure")
+    equal(describe("http://localhost:8080/x"), "localhost plain 8080")
+    equal(describe("https://h.org:443/"), "h.org secure 443")

@@ -1,0 +1,6 @@
+# hint: The output of `hsy test` names the failing test, and what `equal` found: compare it with what it wanted.
+# hint: An average divides by the number of values, `len(values)`.
+
+@test
+managed fn average_of_one():
+    equal(average([4.0]), 4.0)

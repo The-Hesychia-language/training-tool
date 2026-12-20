@@ -1,0 +1,11 @@
+# hint: `users = json.parse[vector[User]](text)` gives a vector of `User`: then keep the one with the largest `age`.
+from testing import equal
+
+@test
+managed fn finds_the_oldest():
+    equal(oldest("[{\"name\": \"Ann\", \"age\": 31}, {\"name\": \"Bob\", \"age\": 45, \"city\": \"Lyon\"}]"), "Bob")
+    equal(oldest("[{\"name\": \"Zoe\", \"age\": 9}]"), "Zoe")
+
+@test
+managed fn of_nobody():
+    equal(oldest("[]"), "")

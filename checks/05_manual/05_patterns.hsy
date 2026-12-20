@@ -1,0 +1,17 @@
+# hint: Cases are tried in order: put `case Tok.Int(0):` before `case Tok.Int(n) if n < 0:`, and `case Tok.Int(_):` after both.
+# hint: One branch can serve two patterns: `case Tok.Sym(Sym.Plus) | Tok.Sym(Sym.Minus):`, and `case _:` last for the rest.
+from testing import equal
+
+@test
+manual fn numbers():
+    equal(&describe(&Tok.Int(0)), &"zero".copy())
+    equal(&describe(&Tok.Int(-4)), &"negative".copy())
+    equal(&describe(&Tok.Int(12)), &"number".copy())
+
+@test
+manual fn the_rest():
+    equal(&describe(&Tok.Sym(Sym.Plus)), &"operator".copy())
+    equal(&describe(&Tok.Sym(Sym.Minus)), &"operator".copy())
+    equal(&describe(&Tok.Name("x".copy())), &"name x".copy())
+    equal(&describe(&Tok.Sym(Sym.Star)), &"other".copy())
+    equal(&describe(&Tok.End), &"other".copy())

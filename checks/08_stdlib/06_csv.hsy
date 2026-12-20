@@ -1,0 +1,12 @@
+# hint: `csv.parse[Sale](text)` gives a `vector[Sale]`; loop over it.
+# hint: `count` is a whole number: turn it into a float with `f64(sale.count)` before multiplying.
+from testing import equal
+
+@test
+managed fn adds_every_sale():
+    equal(revenue("item,price,count\npen,1.5,4\nbook,12.0,1\n"), 18.0)
+    equal(revenue("count,item,price\n3,cup,2.0\n"), 6.0)
+
+@test
+managed fn of_no_sale():
+    equal(revenue("item,price,count\n"), 0.0)

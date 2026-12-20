@@ -1,0 +1,25 @@
+manual enum Sym:
+    Plus
+    Minus
+    Star
+
+manual enum Tok:
+    Int(value: i64)
+    Sym(sym: Sym)
+    Name(text: str)
+    End
+
+manual fn describe(tok: &Tok) -> str:
+    match tok:
+        case Tok.Int(0):
+            return "zero"
+        case Tok.Int(n) if n < 0:
+            return "negative"
+        case Tok.Int(_):
+            return "number"
+        case Tok.Sym(Sym.Plus) | Tok.Sym(Sym.Minus):
+            return "operator"
+        case Tok.Name(text):
+            return f"name {text}"
+        case _:
+            return "other"

@@ -1,0 +1,16 @@
+# A `dict` or a `set` can be written out whole:
+#     ages = {"ana": 31, "bob": 7}       a dict[str, i64]
+#     small = {1, 2, 3}                  a set[i64]
+# `x in small` tests whether a set (or a dict, by its keys) holds `x`, and
+# `_` stands for a value you do not need: `for name, _ in ages.items():`.
+#
+# BUILD: `vowels(text)` counts the vowels (a, e, i, o, u) of `text`, in either
+# case: vowels("Hello World") is 3; `text.slice(i, i + 1)` is the letter at `i`,
+# and `len(text)` counts the letters. `day_number(name)` gives the number of a day
+# from its short name, "mon" being 1 and "sun" 7, and 0 for anything else.
+
+managed fn vowels(text: str) -> i64:
+    return 0
+
+managed fn day_number(name: str) -> i64:
+    return 0

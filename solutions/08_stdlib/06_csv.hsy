@@ -1,0 +1,12 @@
+import csv
+
+managed struct Sale:
+    item: str
+    price: f64
+    count: i64
+
+managed fn revenue(text: str) -> f64:
+    total = 0.0
+    for sale in csv.parse[Sale](text):
+        total += sale.price * f64(sale.count)
+    return total

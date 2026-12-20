@@ -1,0 +1,23 @@
+# `args.parse[Options](words)` reads command-line words into a struct. A field
+# without a default is a word given in order (`greet Ann`), one with a default
+# an option that may be left out (`--times 3`; `dry_run` is `--dry-run`), and a
+# `bool` a flag. Run for real, a program reads its own command line with
+# `args.from_command_line[Options]()`. The comment above each field is its help.
+#
+# FIX: `greeting(["Ann"])` should give "hello Ann", once, and
+# `greeting(["Ann", "--times", "3"])` "hello Ann hello Ann hello Ann".
+
+import args
+
+managed struct Options:
+    # Who to greet
+    name: str
+    # How many times
+    times: i64
+
+managed fn greeting(words: vector[str]) -> str:
+    o = args.parse[Options](words)
+    parts = vector[str]()
+    for _ in range(o.times):
+        parts.push(f"hello {o.name}")
+    return " ".join(parts)

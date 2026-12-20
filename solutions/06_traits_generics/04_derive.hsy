@@ -1,0 +1,15 @@
+@derive(Equal, Order, Hash, Show)
+manual struct Card:
+    rank: i32
+    suit: str
+
+manual fn distinct(cards: &vector[Card]) -> size:
+    mut seen: set[Card] = set[Card]()
+    for card in cards:
+        seen.add(card.copy())
+    return len(seen)
+
+manual fn lowest(cards: &vector[Card]) -> str:
+    mut sorted: vector[Card] = cards.copy()
+    sorted.sort()
+    return f"{sorted[0]}"

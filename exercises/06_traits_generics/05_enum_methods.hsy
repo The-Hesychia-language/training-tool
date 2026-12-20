@@ -1,0 +1,17 @@
+# A `manual enum` can carry methods, as a struct does. Inside, `match self:`
+# tells the cases apart:
+#
+#     manual enum Shape:
+#         Square(side: f64)
+#
+#         method area(&self) -> f64:
+#             match self:
+#                 case Shape.Square(side):
+#                     return side * side
+#
+# BUILD: give `Shape` an `area` method (a circle's is 3.14 * radius * radius, a
+# rectangle's width * height) and a `name` method ("circle" or "rectangle").
+
+manual enum Shape:
+    Circle(radius: f64)
+    Rectangle(width: f64, height: f64)

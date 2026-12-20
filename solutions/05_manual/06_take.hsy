@@ -1,0 +1,8 @@
+manual struct Log:
+    lines: vector[str]
+
+    method add(&mut self, owned line: str):
+        self.lines.push(line)
+
+    method finish(&mut self) -> vector[str]:
+        return self.lines.take()

@@ -1,0 +1,8 @@
+# hint: `factorial` calls itself: `if n <= 1: return 1`, then `return n * factorial(n - 1)`.
+# hint: A constant can be computed from others: `7 * 24 * 60 * 60`.
+from testing import equal
+
+@test
+managed fn constants_are_computed():
+    equal(FACTORIAL_10, 3628800)
+    equal(WEEK_SECONDS, 604800)

@@ -1,0 +1,13 @@
+# `url.parse(text)` takes a link apart into a `url.Url`: `scheme` (an enum:
+# `url.Scheme.Https`, `Http`, `Relative`...), `host`, `port` (an `Optional`),
+# `path`, `query` (a dict from names to their values) and `fragment`.
+#
+# BUILD: `describe(link)` gives the host, then "secure" or "plain" for an https
+# or another link, then the port when there is one:
+#     describe("https://example.com/a")        "example.com secure"
+#     describe("http://localhost:8080/x")      "localhost plain 8080"
+
+import url
+
+managed fn describe(link: str) -> str:
+    return ""

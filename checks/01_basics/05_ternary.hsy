@@ -1,0 +1,15 @@
+# hint: The first test is the wrong way round: a child is under 12, `age < 12`.
+# hint: The chain is read from the left: the first condition that holds gives the value.
+from testing import equal
+
+@test
+managed fn children():
+    equal(ticket(5), "child")
+    equal(ticket(11), "child")
+
+@test
+managed fn adults_and_seniors():
+    equal(ticket(12), "adult")
+    equal(ticket(40), "adult")
+    equal(ticket(65), "senior")
+    equal(ticket(90), "senior")

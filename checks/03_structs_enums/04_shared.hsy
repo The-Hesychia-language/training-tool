@@ -1,0 +1,7 @@
+# hint: Read the warning: the team keeps a copy. Make bob `shared(Person(name="bob"))`.
+# hint: The team then holds shared people: `vector[shared[Person]]()`.
+from testing import equal
+
+@test
+managed fn the_team_sees_the_new_name():
+    equal(renamed_member(), "robert")

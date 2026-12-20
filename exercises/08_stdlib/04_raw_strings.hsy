@@ -1,0 +1,12 @@
+# In a text, `\` starts an escape: `"\n"` is a new line. Patterns of `re` are
+# full of backslashes (`\d` a digit, `\w` a letter or digit), so they are
+# written as raw texts, where a backslash is just a backslash:
+#     re.find_all(r"\d+", "a1 b22")      gives ['1', '22']
+#
+# FIX: `codes_in(text)` gives the codes written in `text`, two capital letters
+# then a dash and digits, such as "AB-12".
+
+import re
+
+managed fn codes_in(text: str) -> vector[str]:
+    return re.find_all("[A-Z]{2}-\d+", text)

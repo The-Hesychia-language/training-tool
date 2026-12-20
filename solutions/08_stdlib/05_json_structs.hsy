@@ -1,0 +1,15 @@
+import json
+
+managed struct User:
+    name: str
+    age: i64
+
+managed fn oldest(text: str) -> str:
+    users = json.parse[vector[User]](text)
+    best = ""
+    age = -1
+    for user in users:
+        if user.age > age:
+            best = user.name
+            age = user.age
+    return best

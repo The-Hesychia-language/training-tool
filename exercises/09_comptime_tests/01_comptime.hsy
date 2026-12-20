@@ -1,0 +1,15 @@
+# `comptime` work is done while compiling: the program only holds the result.
+# A `comptime fn` is a function the compiler runs, and a `comptime` constant
+# holds a value it computed:
+#     comptime fn square(n: i64) -> i64:
+#         return n * n
+#     comptime AREA: i64 = square(12)
+#
+# BUILD: complete `factorial` (1 for 0, n * factorial(n - 1) otherwise), so that
+# `FACTORIAL_10` holds 3628800 and `WEEK_SECONDS` 604800.
+
+comptime fn factorial(n: i64) -> i64:
+    return 0
+
+comptime FACTORIAL_10: i64 = factorial(10)
+comptime WEEK_SECONDS: i64 = 0

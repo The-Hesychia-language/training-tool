@@ -1,0 +1,14 @@
+import args
+
+managed struct Options:
+    # Who to greet
+    name: str
+    # How many times
+    times: i64 = 1
+
+managed fn greeting(words: vector[str]) -> str:
+    o = args.parse[Options](words)
+    parts = vector[str]()
+    for _ in range(o.times):
+        parts.push(f"hello {o.name}")
+    return " ".join(parts)

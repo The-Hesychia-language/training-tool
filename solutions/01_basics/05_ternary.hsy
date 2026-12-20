@@ -1,0 +1,2 @@
+managed fn ticket(age: i64) -> str:
+    return "child" if age < 12 else "senior" if age >= 65 else "adult"

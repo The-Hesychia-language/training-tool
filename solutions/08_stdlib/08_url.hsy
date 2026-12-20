@@ -1,0 +1,9 @@
+import url
+
+managed fn describe(link: str) -> str:
+    u = url.parse(link)
+    kind = "secure" if u.scheme == url.Scheme.Https else "plain"
+    text = f"{u.host} {kind}"
+    if u.port is not None:
+        text += f" {u.port}"
+    return text

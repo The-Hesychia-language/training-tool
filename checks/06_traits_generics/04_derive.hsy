@@ -1,0 +1,13 @@
+# hint: Write `@derive(Equal, Order, Hash, Show)` on the line above `manual struct Card:`.
+from testing import equal
+
+manual fn hand() -> vector[Card]:
+    return [Card(rank=9, suit="spades"), Card(rank=3, suit="hearts"), Card(rank=9, suit="spades"), Card(rank=3, suit="clubs")]
+
+@test
+manual fn equal_cards_count_once():
+    equal(&distinct(&hand()), &3)
+
+@test
+manual fn sorted_by_rank_then_suit():
+    equal(&lowest(&hand()), &"Card(rank=3, suit=clubs)".copy())

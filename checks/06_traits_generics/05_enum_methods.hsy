@@ -1,0 +1,13 @@
+# hint: Methods go inside the enum, indented under its cases: `method area(&self) -> f64:`.
+# hint: In `name`, the fields are not needed: `case Shape.Circle(_):`.
+from testing import equal
+
+@test
+manual fn areas():
+    equal(&Shape.Circle(radius=2.0).area(), &12.56)
+    equal(&Shape.Rectangle(width=3.0, height=4.0).area(), &12.0)
+
+@test
+manual fn names():
+    equal(&Shape.Circle(radius=1.0).name(), &"circle".copy())
+    equal(&Shape.Rectangle(width=1.0, height=1.0).name(), &"rectangle".copy())

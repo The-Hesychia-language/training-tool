@@ -1,0 +1,15 @@
+# hint: `self.lines` cannot be moved out of `self`: return `self.lines.take()`.
+from testing import equal
+
+@test
+manual fn finish_gives_the_lines_and_empties_the_log():
+    mut log: Log = Log(lines=[])
+    log.add("a".copy())
+    log.add("b".copy())
+    const first: vector[str] = log.finish()
+    equal(&len(first), &2)
+    equal(&len(log.lines), &0)
+    log.add("c".copy())
+    const second: vector[str] = log.finish()
+    equal(&len(second), &1)
+    equal(&second[0], &"c".copy())

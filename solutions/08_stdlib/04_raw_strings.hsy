@@ -1,0 +1,4 @@
+import re
+
+managed fn codes_in(text: str) -> vector[str]:
+    return re.find_all(r"[A-Z]{2}-\d+", text)

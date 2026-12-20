@@ -1,0 +1,32 @@
+# In a `match`, each field of a case is itself a pattern: a name that takes the
+# value, `_` for any value, a literal such as `0`, or another case. `|` joins
+# patterns that share a branch, and `if` after a pattern adds a condition (a
+# guard): when it fails, the next cases are tried.
+#
+#     match tok:
+#         case Tok.Int(0):                      the number 0
+#         case Tok.Int(n) if n < 0:             a negative number, as `n`
+#         case Tok.Sym(Sym.Plus) | Tok.End:     a plus, or the end
+#
+# BUILD: `describe(tok)` gives, in this order of priority:
+#   "zero" for the number 0,
+#   "negative" for a number below 0,
+#   "number" for any other number,
+#   "operator" for a plus or a minus,
+#   "name <text>" for a name ("name x" for `Tok.Name("x")`),
+#   "other" for anything else.
+# `match` must cover every case: here a last `case _:` catches what is left.
+
+manual enum Sym:
+    Plus
+    Minus
+    Star
+
+manual enum Tok:
+    Int(value: i64)
+    Sym(sym: Sym)
+    Name(text: str)
+    End
+
+manual fn describe(tok: &Tok) -> str:
+    return ""

@@ -1,0 +1,16 @@
+# A method that has `&mut self` may change the fields, but not move one away:
+# the struct would be left with a hole. `.take()` moves a `str`, a `vector`, an
+# `Optional`, a `dict` or a `set` out of a field and leaves an empty one in its
+# place, so the struct stays whole and usable.
+#
+# FIX: `finish` gives away the lines collected so far, and the log starts again
+# empty.
+
+manual struct Log:
+    lines: vector[str]
+
+    method add(&mut self, owned line: str):
+        self.lines.push(line)
+
+    method finish(&mut self) -> vector[str]:
+        return self.lines

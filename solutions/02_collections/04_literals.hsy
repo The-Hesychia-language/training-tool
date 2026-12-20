@@ -1,0 +1,14 @@
+managed fn vowels(text: str) -> i64:
+    letters = {"a", "e", "i", "o", "u"}
+    count = 0
+    lower = text.lower()
+    for i in range(len(lower)):
+        if lower.slice(i, i + 1) in letters:
+            count += 1
+    return count
+
+managed fn day_number(name: str) -> i64:
+    days = {"mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6, "sun": 7}
+    if name in days:
+        return days[name]
+    return 0

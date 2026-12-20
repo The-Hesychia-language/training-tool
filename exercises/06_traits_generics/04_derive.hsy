@@ -1,0 +1,23 @@
+# `@derive` writes the methods of some traits for you, from the fields:
+#     @derive(Equal, Order, Hash, Show)
+#     manual struct Card: ...
+# `Equal` gives `==`, `Order` gives `<` and sorting (field by field, in order),
+# `Hash` lets the value be a key of a `dict` or a `set`, and `Show` lets an
+# f-string print it, as `Card(rank=3, suit=hearts)`. It works on enums too.
+#
+# FIX: `Card` is used as a set key, sorted, and printed. Make it work.
+
+manual struct Card:
+    rank: i32
+    suit: str
+
+manual fn distinct(cards: &vector[Card]) -> size:
+    mut seen: set[Card] = set[Card]()
+    for card in cards:
+        seen.add(card.copy())
+    return len(seen)
+
+manual fn lowest(cards: &vector[Card]) -> str:
+    mut sorted: vector[Card] = cards.copy()
+    sorted.sort()
+    return f"{sorted[0]}"

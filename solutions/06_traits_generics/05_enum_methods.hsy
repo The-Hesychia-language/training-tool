@@ -1,0 +1,17 @@
+manual enum Shape:
+    Circle(radius: f64)
+    Rectangle(width: f64, height: f64)
+
+    method area(&self) -> f64:
+        match self:
+            case Shape.Circle(r):
+                return 3.14 * r * r
+            case Shape.Rectangle(w, h):
+                return w * h
+
+    method name(&self) -> str:
+        match self:
+            case Shape.Circle(_):
+                return "circle"
+            case Shape.Rectangle(_, _):
+                return "rectangle"

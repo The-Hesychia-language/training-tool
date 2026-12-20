@@ -1,0 +1,10 @@
+# hint: Without a default, `times` is a second word that must be given: `parse` raises `ArgsError`. A default makes it the option `--times`: `times: i64 = 1`.
+from testing import equal
+
+@test
+managed fn greets_once_by_default():
+    equal(greeting(["Ann"]), "hello Ann")
+
+@test
+managed fn greets_as_often_as_asked():
+    equal(greeting(["Ann", "--times", "3"]), "hello Ann hello Ann hello Ann")

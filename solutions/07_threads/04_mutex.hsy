@@ -1,0 +1,13 @@
+from thread import mutex
+
+managed fn long_words(words: vector[str]) -> vector[str]:
+    found = mutex(vector[str]())
+    parallel for word in words:
+        if len(word) > 4:
+            with found as f:
+                f.push(word)
+    result = vector[str]()
+    with found as f:
+        f.sort()
+        result = f.copy()
+    return result
