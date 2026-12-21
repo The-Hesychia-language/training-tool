@@ -1,0 +1,31 @@
+import os
+from io import IoError
+
+managed struct Ran:
+    ok: bool
+    out: str
+    err: str
+
+# Gets nothing, gives the compiler to use: the one HSY names, or `hsy`.
+# Needed so that an author can try exercises with another compiler.
+managed fn compiler() -> str:
+    chosen = os.env("HSY")
+    if chosen is None:
+        return "hsy"
+    return chosen
+
+# Gets a folder and the words for the compiler, gives whether it succeeded and what it wrote.
+# Needed to build, run and test an answer away from the learner's own files.
+managed fn run_hsy(folder: str, words: vector[str]) -> Ran:
+    command = [compiler()]
+    command.extend(words)
+    try:
+        o = os.output(command, cwd=folder)
+        return Ran(ok=o.code == 0, out=plain(o.out), err=plain(o.err))
+    except IoError as e:
+        raise IoError(path=compiler(), reason=f"cannot be run ({e.reason}): install Hesychia, or set HSY")
+
+# Gets the bytes a program wrote, gives them as text with Windows line ends made plain.
+# Needed so that output is compared the same way on every system.
+managed fn plain(bytes: vector[u8]) -> str:
+    return str.from_any_bytes(bytes).replace("\r\n", "\n")

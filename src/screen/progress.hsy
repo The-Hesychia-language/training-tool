@@ -1,0 +1,39 @@
+from exercises.exercise import Exercise
+from progress.done import done, current
+
+# Gets every exercise, gives those done.
+# Needed to count them for the progress bar.
+managed fn done_among(all: vector[Exercise]) -> vector[str]:
+    finished = done()
+    names = vector[str]()
+    for exercise in all:
+        if exercise.name in finished:
+            names.push(exercise.name)
+    return names
+
+# Gets how many exercises are done and how many there are, gives a bar such as `[###>---]  3/7`.
+# Needed to show the learner how far they have come.
+managed fn progress_bar(count: i64, total: i64) -> str:
+    width = 60
+    filled = 0
+    if total > 0:
+        filled = count * width // total
+    bar = ""
+    for i in range(width):
+        bar += "#" if i < filled else (">" if i == filled else "-")
+    return f"Progress: [{bar}]  {count}/{total}"
+
+# Gets every exercise, gives one line each, marked when done or current.
+# Needed when the learner asks for the list.
+managed fn listing(all: vector[Exercise]) -> str:
+    finished = done()
+    now = current(all)
+    out = ""
+    for exercise in all:
+        mark = " "
+        if exercise.name in finished:
+            mark = "✓"
+        elif now is not None and now.name == exercise.name:
+            mark = "→"
+        out += f"{mark} {exercise.name}\n"
+    return out

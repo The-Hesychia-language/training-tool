@@ -1,0 +1,33 @@
+import os
+from io import print, stderr, IoError
+from exercises.listing import all_exercises
+from commands.watch import watch
+from commands.maintenance import verify
+
+comptime HELP: str = "hsy-train: learn Hesychia by fixing and building small programs\n\n    hsy run              the exercises: each is checked again when its file is saved\n    hsy run -- verify    for authors: every exercise fails as given, and its solution passes\n\nRun it in the training-tool folder. `hsy` must be installed; HSY names another compiler."
+
+# Gets nothing, gives nothing: reads the command, runs it, and ends with its exit code.
+# Needed as the start of the tool, and to report a failure in one plain line.
+managed fn main():
+    words = os.args()
+    command = words[1] if len(words) > 1 else ""
+    try:
+        os.exit(run(command))
+    except IoError as e:
+        print(f"{e.path}: {e.reason}", to=stderr)
+        os.exit(1)
+
+# Gets the command typed, gives the exit code: the exercises, the check of every exercise, or the help.
+# Needed to serve both learners and the authors of exercises with one tool.
+managed fn run(command: str) -> i32:
+    if command in ["help", "--help", "-h"]:
+        print(HELP)
+        return 0
+    if command != "" and command != "verify":
+        print(f"unknown command `{command}`\n\n{HELP}", to=stderr)
+        return 1
+    all = all_exercises()
+    if command == "verify":
+        return 0 if verify(all) else 1
+    watch(all)
+    return 0

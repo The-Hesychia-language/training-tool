@@ -1,0 +1,40 @@
+import fs
+from exercises.exercise import Exercise, read_text
+
+comptime PROGRESS: str = ".progress"
+
+# Gets nothing, gives the names of the exercises already done.
+# Needed to start again where the learner stopped.
+managed fn done() -> set[str]:
+    names = set[str]()
+    if fs.exists(PROGRESS):
+        for line in read_text(PROGRESS).split("\n"):
+            if byte_len(line) > 0:
+                names.add(line)
+    return names
+
+# Gets the names of the exercises done, gives nothing: they are written down, sorted.
+# Needed so that progress survives quitting.
+managed fn save_done(names: set[str]):
+    sorted = names.values()
+    sorted.sort()
+    text = ""
+    for name in sorted:
+        text += f"{name}\n"
+    fs.write_bytes(PROGRESS, text.bytes())
+
+# Gets the name of an exercise just passed, gives nothing: it is added to the progress.
+# Needed when the learner solves the exercise they are on.
+managed fn mark_done(name: str):
+    names = done()
+    names.add(name)
+    save_done(names)
+
+# Gets every exercise, gives the first one not yet done, or None when all are.
+# Needed to know which file the learner should open.
+managed fn current(all: vector[Exercise]) -> Optional[Exercise]:
+    finished = done()
+    for exercise in all:
+        if exercise.name not in finished:
+            return exercise
+    return None

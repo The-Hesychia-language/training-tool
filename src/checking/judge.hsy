@@ -1,0 +1,56 @@
+import fs
+from checking.attempt import Attempt, FILE
+from checking.compiler import run_hsy
+from checking.messages import shown, lines, indented
+from exercises.exercise import Exercise, read_text, marked
+
+# Gets an exercise and a file answering it, gives None when it passes, or why it does not.
+# Needed each time the learner saves, and to verify the exercises themselves.
+managed fn judge(exercise: Exercise, source: str) -> Optional[str]:
+    checks = exercise.checks()
+    attempt = prepare(exercise, source, checks)
+    expected = marked(checks, "# expect: ")
+    if len(expected) > 0:
+        why = check_output(attempt, expected)
+        if why is not None:
+            return why
+    if "@test" in checks:
+        return check_tests(attempt)
+    return None
+
+# Gets an exercise, its answer and its checks, gives the attempt: both written as one file.
+# Needed so that the compiler's messages give the lines of the learner's own file.
+managed fn prepare(exercise: Exercise, source: str, checks: str) -> Attempt:
+    folder = f"target/hsy-train/{exercise.name.replace("/", "-")}"
+    fs.make_dir(folder, parents=True)
+    tests = vector[str]()
+    for line in checks.split("\n"):
+        if not line.starts_with("# hint: ") and not line.starts_with("# expect: "):
+            tests.push(line)
+    answer = read_text(source).strip(side=Side.End)
+    fs.write_bytes(fs.join(folder, FILE), f"{answer}\n{"\n".join(tests)}\n".bytes())
+    given = lines(answer)
+    return Attempt(folder=folder, source=source, given=i64(len(given)))
+
+# Gets an attempt and the lines it should write, gives None when it writes them, or why not.
+# Needed for exercises judged by what their program prints.
+managed fn check_output(attempt: Attempt, expected: vector[str]) -> Optional[str]:
+    ran = run_hsy(attempt.folder, ["run", FILE])
+    if not ran.ok:
+        return shown(attempt, ran.out + ran.err)
+    written = lines(ran.out)
+    if written == expected:
+        return None
+    return shown(attempt, ran.err) + "The program runs, but it should write:\n" + indented(expected) + "It wrote:\n" + indented(written)
+
+# Gets an attempt, gives None when its tests pass, or which failed and why.
+# Needed for exercises judged by hidden tests.
+managed fn check_tests(attempt: Attempt) -> Optional[str]:
+    ran = run_hsy(attempt.folder, ["test", FILE])
+    if ran.ok:
+        return None
+    errors = ""
+    for line in ran.err.split("\n"):
+        if line.starts_with("error"):
+            errors = ran.err
+    return shown(attempt, errors + ran.out)

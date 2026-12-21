@@ -7,17 +7,16 @@ Exercises to learn the [Hesychia](https://github.com/The-Hesychia-language/Hesyc
 
 ## Install
 
-Hesychia must be installed first ([its README](https://github.com/The-Hesychia-language/Hesychia#install) says how), and so must Rust, which builds this tool ([rustup.rs](https://rustup.rs)): Hesychia itself no longer needs it.
+Hesychia must be installed first ([its README](https://github.com/The-Hesychia-language/Hesychia#install) says how). The tool is written in Hesychia too: nothing else is needed.
 
 ```sh
 git clone https://github.com/The-Hesychia-language/training-tool.git
 cd training-tool
-cargo install --path .
 ```
 
 ## Use
 
-Run `hsy-train` in the `training-tool` folder, and open the file it names in your editor. Each time you save, the exercise is checked again; once it passes, the screen shows `SUCCESS`, and Enter brings the next one (`q` quits).
+Run `hsy run` in the `training-tool` folder, and open the file it names in your editor. Each time you save, the exercise is checked again; once it passes, the screen shows `SUCCESS`, and Enter brings the next one (`q` quits).
 
 ```
 Progress: [####>-------------------------------------------------------]  3/42
@@ -60,4 +59,17 @@ An exercise is three files of the same name, such as `03_structs_enums/02_enums.
 | `solutions/<name>.hsy` | One answer |
 | `checks/<name>.hsy` | `# hint:` lines; `# expect:` lines, the output `main` must write; `@test` functions, built together with the exercise and run by `hsy test` |
 
-`hsy-train verify` (and `cargo test`) checks that every exercise fails as it is given and passes with its solution. `HSY` names another compiler than the `hsy` on the `PATH`.
+`hsy run -- verify` checks that every exercise fails as it is given and passes with its solution. `HSY` names another compiler than the `hsy` on the `PATH`.
+
+## How the tool is made
+
+The tool is the Hesychia project of this folder (`hesychia.toml`), its code in `src/`, one folder for each part of the work:
+
+| Folder | Role |
+| --- | --- |
+| `src/main.hsy` | Reads the command: the exercises, `verify`, or the help |
+| `src/exercises/` | Finds the exercises, in order, and reads their files |
+| `src/progress/` | Keeps which exercises are done, in `.progress` |
+| `src/checking/` | Builds an answer with its checks in `target/hsy-train/`, runs `hsy run` or `hsy test` there, and keeps from their messages what the learner should read |
+| `src/screen/` | Draws the screen, the progress bar and the list, and reads the keys |
+| `src/commands/` | Watches the current exercise, checks them all, resets one, verifies them for authors |

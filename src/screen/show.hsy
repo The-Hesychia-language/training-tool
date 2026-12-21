@@ -1,0 +1,30 @@
+import term
+from io import print, stdout, flush
+from exercises.exercise import Exercise
+from screen.progress import progress_bar, done_among
+
+comptime KEYS: str = "h:hint / l:list / c:check all / x:reset / q:quit ? "
+
+# Gets the last result, a note, every exercise and the current one; gives nothing: it draws them.
+# Needed so that the learner always sees what went wrong, and where they are.
+managed fn show(result: str, note: str, all: vector[Exercise], exercise: Exercise):
+    draw(result, note, all)
+    print(f"Current exercise: {exercise.path()}\n")
+    print(KEYS, end="")
+    flush(stdout)
+
+# Gets a last note and every exercise, gives nothing: it draws the end of the course.
+# Needed once every exercise is done.
+managed fn show_end(note: str, all: vector[Exercise]):
+    draw("", note, all)
+    print("\nEvery exercise is done. Well played!")
+
+# Gets a result, a note and every exercise, gives nothing: it clears the screen and draws them.
+# Needed by both screens, during the course and at its end.
+managed fn draw(result: str, note: str, all: vector[Exercise]):
+    term.clear()
+    for part in [result, note]:
+        if byte_len(part.strip()) > 0:
+            print(f"{part.strip(side=Side.End)}\n")
+    finished = done_among(all)
+    print(progress_bar(i64(len(finished)), i64(len(all))))

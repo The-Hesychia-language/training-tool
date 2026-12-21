@@ -1,0 +1,27 @@
+import term
+from io import print, stdout, flush
+
+# Gets nothing, gives the key pressed within a short wait, Ctrl-C becoming `q`; a space otherwise.
+# Needed to answer the learner's keys while watching the exercise file.
+managed fn next_key() -> char:
+    pressed = term.key(timeout=0.3)
+    if pressed is None:
+        return ' '
+    if pressed == char(3):
+        return 'q'
+    return pressed
+
+# Gets nothing, gives whether the learner wants the next exercise after a success.
+# Needed to let them enjoy the success before moving on, or quit there.
+managed fn success() -> bool:
+    term.clear()
+    print("SUCCESS\npress enter for the next challenge...", end="")
+    flush(stdout)
+    while True:
+        pressed = term.key()
+        if pressed is None or pressed == 'q' or pressed == char(3):
+            print("")
+            return False
+        if pressed == '\n':
+            print("")
+            return True

@@ -1,0 +1,33 @@
+import fs
+
+managed struct Exercise:
+    name: str
+
+    # Gets nothing more than the exercise, gives the file the learner edits.
+    # Needed to check it, watch it and put it back as it was given.
+    method path(self) -> str:
+        return f"exercises/{self.name}.hsy"
+
+    # Gets nothing more than the exercise, gives the file holding one answer to it.
+    # Needed to prove that every exercise can be solved.
+    method solution(self) -> str:
+        return f"solutions/{self.name}.hsy"
+
+    # Gets nothing more than the exercise, gives the text of its hidden checks and hints.
+    # Needed to judge an answer and to help a learner who is stuck.
+    method checks(self) -> str:
+        return read_text(f"checks/{self.name}.hsy")
+
+# Gets the path of a file, gives its text with Windows line ends made plain.
+# Needed because exercises, checks and progress are all read as text.
+managed fn read_text(path: str) -> str:
+    return str.from_any_bytes(fs.read_bytes(path)).replace("\r\n", "\n")
+
+# Gets a text and a line start such as "# hint: ", gives what follows it on each line.
+# Needed to read the hints and the expected output written in a check file.
+managed fn marked(text: str, marker: str) -> vector[str]:
+    found = vector[str]()
+    for line in text.split("\n"):
+        if line.starts_with(marker):
+            found.push(line.byte_slice(byte_len(marker), byte_len(line)))
+    return found

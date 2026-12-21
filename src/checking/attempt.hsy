@@ -1,0 +1,8 @@
+comptime FILE: str = "exercise.hsy"
+
+# One answer being checked: the folder it is built in, the file the learner sees, and how many
+# lines of it are theirs, the checks coming after them.
+managed struct Attempt:
+    folder: str
+    source: str
+    given: i64
