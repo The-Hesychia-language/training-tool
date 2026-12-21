@@ -1,0 +1,23 @@
+import fs
+from io import IoError
+from exercises.exercise import Exercise
+
+# Gets nothing, gives every exercise in order: chapters, then files, by name.
+# Needed to know which exercise comes next and how far the learner is.
+managed fn all_exercises() -> vector[Exercise]:
+    if not fs.kind("exercises", fs.Kind.Dir):
+        raise IoError(path="exercises", reason="no such folder: run `hsy run` in the training-tool folder")
+    found = vector[Exercise]()
+    for chapter in sorted_entries("exercises"):
+        if fs.kind(chapter, fs.Kind.Dir):
+            for file in sorted_entries(chapter):
+                if fs.extension(file, "hsy"):
+                    found.push(Exercise(name=f"{fs.name(chapter)}/{fs.stem(file)}"))
+    return found
+
+# Gets a folder, gives what is inside it sorted by name.
+# Needed so that exercises come in the same order on every system.
+managed fn sorted_entries(folder: str) -> vector[str]:
+    entries = fs.list_dir(folder)
+    entries.sort()
+    return entries

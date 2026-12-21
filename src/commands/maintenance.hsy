@@ -1,0 +1,51 @@
+import os
+from io import print, stdout, flush, IoError
+from exercises.exercise import Exercise
+from progress.done import save_done
+from checking.judge import judge
+
+# Gets every exercise, gives nothing: those that pass are done, the others are not.
+# Needed when the learner edits several files, or wants their progress counted again.
+managed fn check_all(all: vector[Exercise]):
+    passed = set[str]()
+    for i in range(len(all)):
+        print(f"\rChecking {i + 1}/{len(all)}", end="")
+        flush(stdout)
+        if judge(all[i], all[i].path()) is None:
+            passed.add(all[i].name)
+    print("")
+    save_done(passed)
+
+# Gets an exercise, gives a note on how it went: its file is put back as it was given.
+# Needed when the learner wants to start an exercise over.
+managed fn reset(exercise: Exercise) -> str:
+    path = exercise.path()
+    try:
+        if os.run(["git", "checkout", "--", path]) == 0:
+            return f"{path} is as it was given."
+    except IoError as _:
+        pass
+    return f"{path} could not be reset: `git checkout` failed."
+
+# Gets every exercise, gives whether each fails as given and passes with its solution.
+# Needed by authors, before they share new exercises.
+managed fn verify(all: vector[Exercise]) -> bool:
+    good = True
+    for exercise in all:
+        problem = problem_of(exercise)
+        if problem is None:
+            print(f"ok    {exercise.name}")
+        else:
+            good = False
+            print(f"FAIL  {exercise.name}: {problem}")
+    return good
+
+# Gets an exercise, gives what is wrong with it, or None when it is sound.
+# Needed to verify one exercise at a time.
+managed fn problem_of(exercise: Exercise) -> Optional[str]:
+    if judge(exercise, exercise.path()) is None:
+        return "passes as it is given"
+    why = judge(exercise, exercise.solution())
+    if why is not None:
+        return f"its solution fails:\n{why}"
+    return None

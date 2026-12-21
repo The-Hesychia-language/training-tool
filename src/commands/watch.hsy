@@ -1,0 +1,75 @@
+import fs
+from io import print, IoError
+from exercises.exercise import Exercise, marked
+from progress.done import current, mark_done
+from checking.judge import judge
+from screen.show import show, show_end
+from screen.progress import listing
+from screen.keys import next_key, success
+from commands.maintenance import check_all, reset
+
+# What waiting on an exercise ended with: whether to go on, and the note to show next.
+managed struct Outcome:
+    going: bool
+    note: str
+
+# Gets every exercise, gives nothing: checks the current one each time it is saved, until the end.
+# Needed as what the learner runs: the exercises, one after the other.
+managed fn watch(all: vector[Exercise]):
+    note = ""
+    going = True
+    while going:
+        exercise = current(all)
+        if exercise is None:
+            show_end(note, all)
+            return
+        seen = modified(exercise.path())
+        why = judge(exercise, exercise.path())
+        if why is None:
+            mark_done(exercise.name)
+            going = success()
+            note = ""
+        else:
+            outcome = wait_for_change(all, exercise, why, note, seen)
+            going = outcome.going
+            note = outcome.note
+
+# Gets the exercises, the current one, why it fails, a note, and when it was saved; gives what to do next.
+# Needed to answer the learner's keys until they save the file again.
+managed fn wait_for_change(all: vector[Exercise], exercise: Exercise, why: str, note: str, seen: f64) -> Outcome:
+    show(why, note, all, exercise)
+    hints = marked(exercise.checks(), "# hint: ")
+    given = i64(0)
+    while modified(exercise.path()) == seen:
+        pressed = next_key()
+        if pressed == 'h':
+            given = min(given + 1, i64(len(hints)))
+            show(why, hint_text(hints, given), all, exercise)
+        elif pressed == 'l':
+            show(why, listing(all), all, exercise)
+        elif pressed == 'c':
+            print("")
+            check_all(all)
+            return Outcome(going=True, note="Every exercise was checked again.")
+        elif pressed == 'x':
+            return Outcome(going=True, note=reset(exercise))
+        elif pressed == 'q':
+            print("")
+            return Outcome(going=False, note="")
+    return Outcome(going=True, note="")
+
+# Gets a file, gives when it was last saved, or -1 while it cannot be read.
+# Needed to notice that the learner saved their answer.
+managed fn modified(path: str) -> f64:
+    try:
+        return fs.stat(path).modified
+    except IoError as _:
+        return -1.0
+
+# Gets the hints of an exercise and how many to give, gives them as one note.
+# Needed so that each press of `h` gives one more hint.
+managed fn hint_text(hints: vector[str], given: i64) -> str:
+    text = ""
+    for i in range(given):
+        text += f"Hint: {hints[i]}\n"
+    return text

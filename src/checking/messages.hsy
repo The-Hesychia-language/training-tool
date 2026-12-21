@@ -1,0 +1,48 @@
+from checking.attempt import Attempt, FILE
+
+# Gets an attempt and what the compiler wrote, gives the part the learner should read.
+# Needed because the hidden checks and the compiler's progress lines would only confuse them.
+managed fn shown(attempt: Attempt, text: str) -> str:
+    kept = vector[str]()
+    for line in text.split("\n"):
+        if not hidden(line, attempt.given) and not progress_line(line):
+            kept.push(line)
+    whole = "\n".join(kept).replace(FILE, attempt.source).strip(side=Side.End)
+    if byte_len(whole) == 0:
+        return ""
+    return whole + "\n"
+
+# Gets a line and how many lines the learner wrote, tells whether it points into the checks.
+# Needed so that a failure names the learner's lines only.
+managed fn hidden(line: str, given: i64) -> bool:
+    start = f"      at {FILE}:"
+    if not line.starts_with(start):
+        return False
+    try:
+        return i64(line.byte_slice(byte_len(start), byte_len(line))) > given
+    except ParseError as _:
+        return False
+
+# Gets a line, tells whether it is the compiler saying what it is doing, such as `Compiling`.
+# Needed to keep only what went wrong.
+managed fn progress_line(line: str) -> bool:
+    if not line.starts_with(" "):
+        return False
+    words = line.split()
+    return len(words) > 0 and words[0] in ["Compiling", "Finished", "Running"]
+
+# Gets a text, gives its lines, without the empty one after a last line end.
+# Needed to compare what a program wrote with what it should write.
+managed fn lines(text: str) -> vector[str]:
+    found = text.split("\n")
+    if len(found) > 0 and byte_len(found[len(found) - 1]) == 0:
+        found.pop()
+    return found
+
+# Gets some lines, gives them indented, one per line.
+# Needed to set expected and written output apart from the rest of a message.
+managed fn indented(found: vector[str]) -> str:
+    text = ""
+    for line in found:
+        text += f"    {line}\n"
+    return text
