@@ -1,0 +1,10 @@
+import csv
+
+managed fn total_of(data: vector[u8], column: str) -> f64:
+    rows = csv.tidy(data)
+    total = 0.0
+    for i in range(len(rows[0])):
+        if rows[0][i] == column:
+            for row in rows[1:]:
+                total += f64(row[i])
+    return total

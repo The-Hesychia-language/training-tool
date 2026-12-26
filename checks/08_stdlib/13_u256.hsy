@@ -1,0 +1,11 @@
+# hint: Import it with `from u256 import U256`.
+# hint: Read both texts with `U256.parse(...)` instead of `u128(...)`.
+from testing import equal
+
+@test
+managed fn small_amounts():
+    equal(cost("12", "3"), "36")
+
+@test
+managed fn amounts_wider_than_u128():
+    equal(cost("100000000000000000000000000000", "100000000000000000000"), "10000000000000000000000000000000000000000000000000")

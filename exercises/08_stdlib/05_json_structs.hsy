@@ -1,7 +1,8 @@
 # `json.parse[T](text)` reads JSON straight into a struct: each field comes
-# from the key of its name, keys that name no field are passed over, and an
-# `Optional` field may be missing. `json.parse[vector[User]](text)` reads a
-# list of them, and `json.to_text(value)` writes one back.
+# from the key of its name, and keys that name no field are passed over. A key
+# may be missing when its field has a default or is an `Optional`.
+# `json.parse[vector[User]](text)` reads a list of them, and
+# `json.to_text(value)` writes one back.
 #
 # BUILD: `oldest(text)` reads a list of users such as
 #     [{"name": "Ann", "age": 31}, {"name": "Bob", "age": 45}]

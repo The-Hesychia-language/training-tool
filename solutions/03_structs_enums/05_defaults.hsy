@@ -1,0 +1,10 @@
+managed struct Task:
+    title: str
+    priority: str = "normal"
+    tags: vector[str] = []
+
+    method tag(self, name: str):
+        self.tags.push(name)
+
+managed fn new_task(title: str) -> Task:
+    return Task(title=title)

@@ -1,0 +1,14 @@
+# hint: Loop with `for name, rows in sql.parse(text).items():`.
+# hint: The first row holds the column names: `i64(len(rows)) - 1`.
+from testing import equal
+
+@test
+managed fn counts_the_rows_of_each_table():
+    counts = row_counts("CREATE TABLE users (id int, name text);\nINSERT INTO users VALUES (1, 'Ann'), (2, 'Bob');\nCREATE TABLE orders (id int);\n")
+    equal(len(counts), 2)
+    equal(counts["users"], 2)
+    equal(counts["orders"], 0)
+
+@test
+managed fn of_an_empty_export():
+    equal(len(row_counts("")), 0)

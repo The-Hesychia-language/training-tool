@@ -1,0 +1,13 @@
+# hint: Start with `names = [start]` and `step = steps.get(start)`.
+# hint: In `while step is not None:`, push `step`, then read the one after it: `step = steps.get(step)`.
+from testing import equal
+
+@test
+managed fn follows_the_steps():
+    steps = {"home": "bus", "work": "gym", "bus": "work"}
+    equal(route(steps, "home"), ["home", "bus", "work", "gym"])
+    equal(route(steps, "work"), ["work", "gym"])
+
+@test
+managed fn stops_at_once_without_a_next_step():
+    equal(route({"home": "bus"}, "bus"), ["bus"])

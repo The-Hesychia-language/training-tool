@@ -8,12 +8,9 @@ managed fn sum_of_squares(n: i64) -> i64:
     tx, rx = channel[i64]()
     t = spawn(produce, tx, n)
     total = 0
-    going = True
-    while going:
+    got = rx.receive()
+    while got is not None:
+        total += got
         got = rx.receive()
-        if got is None:
-            going = False
-        else:
-            total += got
     t.join()
     return total

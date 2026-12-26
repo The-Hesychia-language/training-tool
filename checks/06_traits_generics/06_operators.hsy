@@ -1,0 +1,15 @@
+# hint: Name the trait, `manual struct Size(Add, Div):`, and write its method beside `add`.
+# hint: `method div(&self, other: &Size) -> Size:` divides `width` by `width`, and `height` by `height`.
+from testing import equal
+
+@test
+managed fn tiles_of_a_screen():
+    found = tiles(Size(width=640, height=480), Size(width=32, height=32))
+    equal(found.width, 20)
+    equal(found.height, 15)
+
+@test
+managed fn sizes_still_add_up():
+    sum = Size(width=1, height=2) + Size(width=3, height=4)
+    equal(sum.width, 4)
+    equal(sum.height, 6)

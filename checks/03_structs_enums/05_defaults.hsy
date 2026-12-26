@@ -1,0 +1,18 @@
+# hint: Give `priority` and `tags` a default in the struct; `new_task` is right as it is.
+# hint: `priority: str = "normal"` and `tags: vector[str] = []`.
+from testing import equal
+
+@test
+managed fn what_is_left_out_has_its_default():
+    task = new_task("write")
+    equal(task.title, "write")
+    equal(task.priority, "normal")
+    equal(len(task.tags), 0)
+
+@test
+managed fn each_task_has_its_own_tags():
+    first = new_task("write")
+    second = new_task("read")
+    first.tag("today")
+    equal(len(first.tags), 1)
+    equal(len(second.tags), 0)

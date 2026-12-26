@@ -4,8 +4,10 @@ from checking.attempt import Attempt, FILE
 # Needed because the hidden checks and the compiler's progress lines would only confuse them.
 managed fn shown(attempt: Attempt, text: str) -> str:
     kept = vector[str]()
+    in_checks = False
     for line in text.split("\n"):
-        if not hidden(line, attempt.given) and not progress_line(line):
+        in_checks = starts_hidden_excerpt(line, attempt.given) or (in_checks and excerpt_line(line))
+        if not in_checks and not hidden(line, attempt.given) and not progress_line(line):
             kept.push(line)
     whole = "\n".join(kept).replace(FILE, attempt.source).strip(side=Side.End)
     if byte_len(whole) == 0:
@@ -20,6 +22,30 @@ managed fn hidden(line: str, given: i64) -> bool:
         return False
     try:
         return i64(line.byte_slice(byte_len(start), byte_len(line))) > given
+    except ParseError as _:
+        return False
+
+# Gets a line and how many lines the learner wrote, tells whether it starts an excerpt of the checks,
+# as `  --> exercise.hsy:22:37` does.
+# Needed so that an error found in the checks is said without code the learner does not have.
+managed fn starts_hidden_excerpt(line: str, given: i64) -> bool:
+    start = f"--> {FILE}:"
+    place = line.strip()
+    if not place.starts_with(start):
+        return False
+    try:
+        return i64(place.byte_slice(byte_len(start), byte_len(place)).split(":")[0]) > given
+    except ParseError as _:
+        return False
+
+# Gets a line, tells whether it shows code in an error: `22 |     equal(...)`, or `   |   ^^^^`.
+# Needed to leave out a whole excerpt of the checks, but not the hint after it.
+managed fn excerpt_line(line: str) -> bool:
+    before = line.split("|")[0].strip()
+    if "|" not in line:
+        return False
+    try:
+        return byte_len(before) == 0 or i64(before) > 0
     except ParseError as _:
         return False
 

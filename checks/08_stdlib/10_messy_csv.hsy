@@ -1,0 +1,13 @@
+# hint: `rows = csv.tidy(data)`: `rows[0]` holds the names, so look there for the position of `column`.
+# hint: The other rows are `rows[1:]`; `f64(row[i])` reads a cell as a number.
+from testing import equal
+
+@test
+managed fn adds_a_column_with_decimal_commas():
+    data = "item;price;count\npen; 1,5 ;4\nbook;12;1\n".bytes()
+    equal(total_of(data, "price"), 13.5)
+    equal(total_of(data, "count"), 5.0)
+
+@test
+managed fn adds_a_column_between_tabs():
+    equal(total_of("price\titem\n2.25\tcup\n0.75\tlid\n".bytes(), "price"), 3.0)

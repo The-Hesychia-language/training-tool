@@ -1,0 +1,10 @@
+# Whole numbers stop the program when a result does not fit, even `u128`, the
+# widest of them. `U256` goes up to 2 ** 256 - 1, for keys, identifiers and the
+# amounts of blockchains. `U256.of(5)` makes one from a number, `U256.parse(text)`
+# from a text; it has `+ - * // %`, compares, and f-strings write it.
+#
+# FIX: `cost(price, count)` multiplies two amounts given as texts. It stops on
+# amounts whose product is too large for a `u128`.
+
+managed fn cost(price: str, count: str) -> str:
+    return f"{u128(price) * u128(count)}"

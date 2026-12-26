@@ -1,0 +1,10 @@
+# hint: `price` is the turn's own copy. `for price in &mut prices:` gives the items themselves.
+from testing import equal
+
+@test
+managed fn the_caller_sees_the_new_prices():
+    prices = [100, 250]
+    raise_prices(prices, 10)
+    equal(prices, [110, 275])
+    raise_prices(prices, 0)
+    equal(prices, [110, 275])

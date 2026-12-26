@@ -1,0 +1,16 @@
+# A loop goes over a `dict` by its keys and over a `set` by its items, in the
+# order they were added:
+#     for name in ages:
+#         print(f"{name} {ages[name]}")
+#     for tag in tags:
+#         print(tag)
+#
+# BUILD: `to_buy(stock, wanted)` gives the names in `wanted` that `stock` does not
+# have, or has 0 of. `sold_out(stock)` gives the names `stock` has 0 of. Both keep
+# the order of what they go over.
+
+managed fn to_buy(stock: dict[str, i32], wanted: set[str]) -> vector[str]:
+    return vector[str]()
+
+managed fn sold_out(stock: dict[str, i32]) -> vector[str]:
+    return vector[str]()

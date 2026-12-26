@@ -10,11 +10,9 @@ managed fn save(path: str, lines: vector[str]):
 managed fn longest_line(path: str) -> str:
     f = fs.open(path)
     best = ""
-    going = True
-    while going:
-        line = io.read(f)
-        if line is None:
-            going = False
-        elif len(line) > len(best):
+    line = io.read(f)
+    while line is not None:
+        if len(line) > len(best):
             best = line
+        line = io.read(f)
     return best

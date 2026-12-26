@@ -1,0 +1,11 @@
+# `sql.parse(text)` reads the export of a database (`pg_dump`, `mysqldump`, or
+# SQLite's `.dump`), without the database. It gives a `dict` from the name of each
+# table to its rows; a row is a `vector[str]`, and the first holds the column names.
+#
+# BUILD: `row_counts(text)` says how many rows each table holds, the column names
+# not counted: {"users": 2, "orders": 0}.
+
+import sql
+
+managed fn row_counts(text: str) -> dict[str, i64]:
+    return dict[str, i64]()

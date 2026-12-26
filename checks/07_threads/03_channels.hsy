@@ -1,5 +1,5 @@
 # hint: Start it with `t = spawn(produce, tx, n)`: `tx` moves into the thread, and is gone when it ends.
-# hint: Loop on `got = rx.receive()` until `got is None`, adding `got` otherwise.
+# hint: Read `got = rx.receive()`, then loop with `while got is not None:`, adding `got` and receiving the next one.
 from testing import equal
 
 @test

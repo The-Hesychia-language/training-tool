@@ -1,0 +1,9 @@
+managed fn to_buy(stock: dict[str, i32], wanted: set[str]) -> vector[str]:
+    missing = vector[str]()
+    for name in wanted:
+        if name not in stock or stock[name] == 0:
+            missing.push(name)
+    return missing
+
+managed fn sold_out(stock: dict[str, i32]) -> vector[str]:
+    return [name for name in stock if stock[name] == 0]

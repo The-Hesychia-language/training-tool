@@ -1,0 +1,10 @@
+# `//` divides whole numbers and `%` gives the remainder. On negative numbers they
+# follow C and Rust, not Python: `//` rounds toward zero, and `%` takes the sign
+# of the left side. So `-7 // 2` is -3, and `-1 % 7` is -1, not 6.
+#
+# FIX: days are numbered from 0 (Monday) to 6 (Sunday). `days_before(day, count)`
+# gives the day `count` days earlier: days_before(0, 1) is 6, the Sunday before a
+# Monday. `count` can be larger than a week.
+
+managed fn days_before(day: i64, count: i64) -> i64:
+    return (day - count) % 7

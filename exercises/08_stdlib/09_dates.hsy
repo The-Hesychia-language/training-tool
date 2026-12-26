@@ -1,0 +1,12 @@
+# `time.parse(text)` reads a date such as "2026-12-23" or "2026-12-23 09:53" as a
+# timestamp: the seconds since 1 January 1970, an `f64`. For another way of writing
+# dates, `format=` says which: `time.parse("23/12/2026", format="dd/mm/yyyy")`.
+# A text that is no date, or a day that does not exist, raises `TimeError`.
+#
+# BUILD: `days_between(first, last)` gives the number of days from one date to the
+# other, both written as "23/12/2026", and -1 when either is not a date.
+
+import time
+
+managed fn days_between(first: str, last: str) -> i64:
+    return 0

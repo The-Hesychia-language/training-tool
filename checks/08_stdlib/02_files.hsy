@@ -1,5 +1,5 @@
 # hint: In `save`: `f = fs.open(path, fs.Mode.Write)`, then `print(line, to=f)` for each line.
-# hint: In `longest_line`: loop on `line = io.read(f)` until it `is None`, keeping the longest.
+# hint: In `longest_line`: read `line = io.read(f)`, then loop with `while line is not None:`, keeping the longest and reading the next one.
 import fs as files
 from testing import equal
 
