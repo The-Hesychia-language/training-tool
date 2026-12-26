@@ -1,0 +1,2 @@
+managed fn days_before(day: i64, count: i64) -> i64:
+    return (day - count % 7 + 7) % 7

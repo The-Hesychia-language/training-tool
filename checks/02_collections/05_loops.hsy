@@ -1,0 +1,14 @@
+# hint: `for name in wanted:`, then `if name not in stock or stock[name] == 0:`. The right side of `or` only runs when the left one is false, so `stock[name]` is safe.
+# hint: `sold_out` fits in a comprehension: `[name for name in stock if stock[name] == 0]`.
+from testing import equal
+
+@test
+managed fn names_to_buy():
+    stock = {"tea": 3, "milk": 0, "rice": 1}
+    equal(to_buy(stock, {"sugar", "tea", "milk"}), ["sugar", "milk"])
+    equal(to_buy(stock, {"rice"}), vector[str]())
+
+@test
+managed fn names_sold_out():
+    equal(sold_out({"milk": 0, "tea": 3, "eggs": 0}), ["milk", "eggs"])
+    equal(sold_out({"tea": 3}), vector[str]())

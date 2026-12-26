@@ -1,0 +1,14 @@
+# hint: When `day - count` is negative, so is its remainder. Add 7 first, so that nothing goes below 0.
+# hint: `count % 7` is at most 6: `(day - count % 7 + 7) % 7`.
+from testing import equal
+
+@test
+managed fn within_the_week():
+    equal(days_before(4, 2), 2)
+    equal(days_before(3, 3), 0)
+
+@test
+managed fn past_monday():
+    equal(days_before(0, 1), 6)
+    equal(days_before(2, 5), 4)
+    equal(days_before(1, 30), 6)

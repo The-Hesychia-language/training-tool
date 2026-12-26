@@ -1,0 +1,9 @@
+import time
+
+managed fn days_between(first: str, last: str) -> i64:
+    try:
+        start = time.parse(first, format="dd/mm/yyyy")
+        end = time.parse(last, format="dd/mm/yyyy")
+        return i64((end - start) / 86400.0)
+    except TimeError as _:
+        return -1

@@ -1,0 +1,12 @@
+manual struct Size(Add, Div):
+    width: i64
+    height: i64
+
+    method add(&self, other: &Size) -> Size:
+        return Size(width=self.width + other.width, height=self.height + other.height)
+
+    method div(&self, other: &Size) -> Size:
+        return Size(width=self.width // other.width, height=self.height // other.height)
+
+managed fn tiles(screen: Size, tile: Size) -> Size:
+    return screen // tile

@@ -7,7 +7,7 @@ Exercises to learn the [Hesychia](https://github.com/The-Hesychia-language/Hesyc
 
 ## Install
 
-Hesychia must be installed first ([its README](https://github.com/The-Hesychia-language/Hesychia#install) says how). The tool is written in Hesychia too: nothing else is needed.
+Hesychia must be installed first ([its README](https://github.com/The-Hesychia-language/Hesychia#install) says how), in version 0.2.7 or later: run its `install.sh` again to update. The tool is written in Hesychia too: nothing else is needed.
 
 ```sh
 git clone https://github.com/The-Hesychia-language/training-tool.git
@@ -19,7 +19,7 @@ cd training-tool
 Run `hsy run` in the `training-tool` folder, and open the file it names in your editor. Each time you save, the exercise is checked again; once it passes, the screen shows `SUCCESS`, and Enter brings the next one (`q` quits).
 
 ```
-Progress: [####>-------------------------------------------------------]  3/42
+Progress: [####>-------------------------------------------------------]  3/53
 Current exercise: exercises/01_basics/04_fizzbuzz.hsy
 
 h:hint / l:list / c:check all / x:reset / q:quit ?
@@ -39,14 +39,14 @@ Stuck? `solutions/` holds one answer to each exercise.
 
 | Chapter | What it covers |
 | --- | --- |
-| `01_basics` | Imports, variables, functions, conditions, conditional expressions (`a if c else b`) |
-| `02_collections` | Vectors, comprehensions, dicts, `dict` and `set` literals |
-| `03_structs_enums` | Structs and methods, enums and `match`, `shared[T]` |
-| `04_errors` | `Optional`, `try` / `except`, `raise` |
+| `01_basics` | Imports, variables, functions, conditions, conditional expressions (`a if c else b`), whole division |
+| `02_collections` | Vectors, comprehensions, dicts, `dict` and `set` literals and loops, what a function changes in its parameters |
+| `03_structs_enums` | Structs and methods, enums and `match`, `shared[T]`, defaults of fields |
+| `04_errors` | `Optional`, `try` / `except`, `raise`, `while x is not None` |
 | `05_manual` | The `manual` level: annotations, borrows, moves, nested patterns and guards, `take()` |
-| `06_traits_generics` | Traits, bounds, `Show`, `@derive`, methods on enums |
+| `06_traits_generics` | Traits, bounds, `Show`, `@derive`, methods on enums, operators |
 | `07_threads` | `spawn`, `parallel for` and atomics, channels, `mutex` and `with`, `select` |
-| `08_stdlib` | `re` and raw texts, files, `json` (values and structs), `csv`, `args`, `url` |
+| `08_stdlib` | `re` and raw texts, files, `json` (values and structs), `csv`, `args`, `url`, dates with `time`, `sql`, `Secret`, `U256` |
 | `09_comptime_tests` | `comptime` functions and constants, `@test` and `hsy test` |
 
 ## Adding an exercise

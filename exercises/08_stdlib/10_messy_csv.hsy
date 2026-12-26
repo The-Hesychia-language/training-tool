@@ -1,0 +1,15 @@
+# Files exported from a spreadsheet vary: `;` or tabs between cells, spaces around
+# them, decimals written `12,5`, an old encoding. `csv.tidy(bytes)` works all of
+# that out and gives rows of texts, the column names first, with `12,5` as `12.5`.
+#
+# BUILD: `total_of(data, column)` adds up the column of that name, in the bytes of
+# such a file. For
+#     item;price
+#     pen;1,5
+#     book;12
+# total_of(data, "price") is 13.5. The column asked for is always there.
+
+import csv
+
+managed fn total_of(data: vector[u8], column: str) -> f64:
+    return 0.0

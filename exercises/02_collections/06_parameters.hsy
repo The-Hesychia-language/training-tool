@@ -1,0 +1,12 @@
+# What a function does to a parameter reaches the caller, or not:
+#     v.push(1)       changes what `v` holds: the caller sees it;
+#     v = [1]         gives the name `v` another value: the caller keeps its own.
+# A loop variable follows the same rule: `x = x * 2` changes only `x`, for that
+# turn. To give the items themselves other values, loop over `&mut values`.
+#
+# FIX: `raise_prices(prices, percent)` should change the prices of the caller:
+# [100, 250] raised by 10 becomes [110, 275].
+
+managed fn raise_prices(prices: vector[i32], percent: i32):
+    for price in prices:
+        price += price * percent // 100

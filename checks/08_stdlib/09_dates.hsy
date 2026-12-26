@@ -1,0 +1,14 @@
+# hint: Subtract the two timestamps: a day is 86400 seconds, and `i64(...)` makes the result a whole number.
+# hint: Put it all in a `try:`, with `return -1` under `except TimeError as _:`.
+from testing import equal
+
+@test
+managed fn counts_the_days():
+    equal(days_between("23/12/2026", "31/12/2026"), 8)
+    equal(days_between("28/02/2024", "01/03/2024"), 2)
+    equal(days_between("01/01/2026", "01/01/2027"), 365)
+
+@test
+managed fn refuses_what_is_no_date():
+    equal(days_between("31/02/2026", "01/03/2026"), -1)
+    equal(days_between("01/03/2026", "tomorrow"), -1)

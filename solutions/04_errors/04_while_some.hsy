@@ -1,0 +1,7 @@
+managed fn route(steps: dict[str, str], start: str) -> vector[str]:
+    names = [start]
+    step = steps.get(start)
+    while step is not None:
+        names.push(step)
+        step = steps.get(step)
+    return names

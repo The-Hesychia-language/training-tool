@@ -1,0 +1,4 @@
+from u256 import U256
+
+managed fn cost(price: str, count: str) -> str:
+    return f"{U256.parse(price) * U256.parse(count)}"

@@ -1,0 +1,17 @@
+# Operators are traits too: `Add` gives a struct `+`, `Sub` gives `-`, `Mul` `*`,
+# `Mod` `%`, and `Div` both `/` and `//`. Each asks for a method of its name:
+# `add`, `sub`, `mul`, `mod`, `div`.
+#
+# FIX: `Size` has `+`. Give it `//` too, side by side, so that `tiles` tells how
+# many tiles fit across and down a screen: a 640 x 480 screen holds 20 x 15 tiles
+# of 32 x 32.
+
+manual struct Size(Add):
+    width: i64
+    height: i64
+
+    method add(&self, other: &Size) -> Size:
+        return Size(width=self.width + other.width, height=self.height + other.height)
+
+managed fn tiles(screen: Size, tile: Size) -> Size:
+    return screen // tile

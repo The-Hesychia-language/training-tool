@@ -1,6 +1,7 @@
-# In `managed`, a struct has one owner. Putting it in a vector puts a copy there
-# (the compiler warns about it), so changing the variable afterwards does not
-# change the copy. When several places must see one value, make it `shared`:
+# In `managed`, a struct has one owner. Putting it in a vector puts a copy there,
+# so changing the variable afterwards does not change the copy. (In your own
+# programs, `hsy` warns about it.) When several places must see one value, make it
+# `shared`:
 #     bob = shared(Person(name="bob"))
 # A `shared[Person]` is the same person wherever it is kept.
 #

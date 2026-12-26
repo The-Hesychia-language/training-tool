@@ -1,6 +1,6 @@
 # A `dict` or a `set` can be written out whole:
-#     ages = {"ana": 31, "bob": 7}       a dict[str, i64]
-#     small = {1, 2, 3}                  a set[i64]
+#     ages = {"ana": 31, "bob": 7}       a dict[str, i32]
+#     small = {1, 2, 3}                  a set[i32]
 # `x in small` tests whether a set (or a dict, by its keys) holds `x`, and
 # `_` stands for a value you do not need: `for name, _ in ages.items():`.
 #

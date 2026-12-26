@@ -1,0 +1,14 @@
+# `while x is not None:` goes on as long as there is a value: inside, `x` is that
+# value, and it may be replaced for the next turn:
+#     line = io.read(f)
+#     while line is not None:
+#         print(line)
+#         line = io.read(f)
+#
+# BUILD: each step of a route names the next one, and the last has none.
+# `route(steps, start)` gives the steps from `start` to the end:
+#     route({"home": "bus", "bus": "work"}, "home")    ["home", "bus", "work"]
+# `steps.get(name)` gives the step after `name`, or `None`.
+
+managed fn route(steps: dict[str, str], start: str) -> vector[str]:
+    return [start]

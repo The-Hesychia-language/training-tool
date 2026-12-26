@@ -1,0 +1,19 @@
+# A field with a default may be left out when the struct is built:
+#     mode: str = "fast"
+#     retries: i64 = 3
+# `[]` and `{}` are the defaults of an empty `vector`, `dict` or `set`. Each struct
+# gets a new one, never shared with another. Parameters take the same defaults.
+#
+# FIX: `Task(title="write")` should be enough to make a task: its priority is
+# "normal", and it has no tags yet.
+
+managed struct Task:
+    title: str
+    priority: str
+    tags: vector[str]
+
+    method tag(self, name: str):
+        self.tags.push(name)
+
+managed fn new_task(title: str) -> Task:
+    return Task(title=title)

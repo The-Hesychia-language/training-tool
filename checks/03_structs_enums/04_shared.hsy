@@ -1,4 +1,4 @@
-# hint: Read the warning: the team keeps a copy. Make bob `shared(Person(name="bob"))`.
+# hint: The team keeps a copy of bob, made before he is renamed. Make bob `shared(Person(name="bob"))`.
 # hint: The team then holds shared people: `vector[shared[Person]]()`.
 from testing import equal
 

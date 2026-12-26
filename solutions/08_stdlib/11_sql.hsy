@@ -1,0 +1,7 @@
+import sql
+
+managed fn row_counts(text: str) -> dict[str, i64]:
+    counts = dict[str, i64]()
+    for name, rows in sql.parse(text).items():
+        counts[name] = i64(len(rows)) - 1
+    return counts
