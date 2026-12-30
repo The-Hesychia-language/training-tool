@@ -1,5 +1,6 @@
 # hint: `match value:` with `case Value.List(items):`, then loop over `items`.
-# hint: Each item is a `Value` too: match it with `case Value.Number(number):` and `case _:`.
+# hint: Each item is a `Value` too: match it with `case Value.I64(whole):`, `case Value.U64(whole):`, `case Value.Number(number):` and `case _:`.
+# hint: `sum` is an `f64`: add a whole number with `sum += f64(whole)`.
 import fs as files
 import io as streams
 from io import print as write

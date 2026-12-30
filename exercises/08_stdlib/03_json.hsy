@@ -1,9 +1,13 @@
 # `json.load(f)` reads a file as a `json.Value`, an enum whose cases are the
-# kinds of JSON values: `Null`, `Bool(flag)`, `Number(number)`, `Text(text)`,
-# `List(items)` and `Object(fields)`, where `fields` is a dict. `match` takes
-# one apart:
+# kinds of JSON values: `Null`, `Bool(flag)`, `I64(whole)`, `U64(whole)`,
+# `Number(number)`, `Text(text)`, `List(items)` and `Object(fields)`, where
+# `fields` is a dict. A whole number such as 4 is an `I64`, or a `U64` when it
+# is too large for an `i64`; one with a point, such as 2.5, is a `Number`.
+# `match` takes a value apart:
 #
 #     match value:
+#         case Value.I64(whole):
+#             ...
 #         case Value.Number(number):
 #             ...
 #         case _:
