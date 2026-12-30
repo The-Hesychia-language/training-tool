@@ -7,7 +7,7 @@ Exercises to learn the [Hesychia](https://github.com/The-Hesychia-language/Hesyc
 
 ## Install
 
-Hesychia must be installed first ([its README](https://github.com/The-Hesychia-language/Hesychia#install) says how), in version 0.2.7 or later: run its `install.sh` again to update. The tool is written in Hesychia too: nothing else is needed.
+Hesychia must be installed first ([its README](https://github.com/The-Hesychia-language/Hesychia#install) says how), in version 0.3.0 or later: run its `install.sh` again to update. The tool is written in Hesychia too: nothing else is needed.
 
 ```sh
 git clone https://github.com/The-Hesychia-language/training-tool.git

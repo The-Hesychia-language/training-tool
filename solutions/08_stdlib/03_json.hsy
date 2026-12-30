@@ -10,6 +10,10 @@ managed fn sum_of(path: str) -> f64:
         case Value.List(items):
             for item in items:
                 match item:
+                    case Value.I64(whole):
+                        sum += f64(whole)
+                    case Value.U64(whole):
+                        sum += f64(whole)
                     case Value.Number(number):
                         sum += number
                     case _:
